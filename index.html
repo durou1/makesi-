@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>马克思抽签 | 四色功能块+文献签文</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    /* -------- 颜色变量 -------- */
+    :root {
+      --red: #c62a38;
+      --yellow: #f4c218;
+      --blue: #2e7df5;
+      --gray: #5c3d2e;
+      --paper: #fcf9f2;
+      --bg: #f8f3e6;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: "Noto Serif SC", "SimSun", serif;
+      background: var(--bg) url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23d4c9a8' fill-opacity='.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+        font-size: 14px;
+        line-height: 1.6;
+        color: var(--gray);
+    }
+    .container {
+        max-width: 700px;
+        margin: 20px auto;
+        background: #fffdf8;
+        border-radius: 8px;
+        box-shadow: 0 10px 30px rgba(92, 61, 46, .15);
+        overflow: hidden;
+        border: 1px solid #e8d9c5;
+        position: relative;
+    }
+    .container::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 6px;
+        background: linear-gradient(90deg, #8b0000, #d4af37, #8b0000);
+    }
+    .header {
+        background: linear-gradient(135deg, #8b0000 0%, #a52a2a 100%);
+        color: #f8f3e6;
+        text-align: center;
+        padding: 40px 20px;
+        position: relative;
+    }
+    .header h1 {
+        font-size: 2.2em;
+        margin-bottom: 10px;
+        letter-spacing: 1px;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, .3);
+    }
+    .header p {
+        font-size: 1em;
+        opacity: .9;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+    /* -------- 四色功能块 -------- */
+    .func-bar {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+        padding: 20px;
+        background: var(--paper);
+    }
+    .func-btn {
+        position: relative;
+        border: none;
+        border-radius: 12px;
+        color: #fff;
+        font-size: 1.05em;
+        font-weight: bold;
+        padding: 18px 0;
+        cursor: pointer;
+        transition: transform .2s;
+        text-align: center;
+        letter-spacing: 1px;
+    }
+    .func-btn:hover {
+        transform: translateY(-3px);
+    }
+    .func-btn.black {
+        background: #222;
+    }
+    .func-btn.red {
+        background: var(--red);
+    }
+    .func-btn.yellow {
+        background: var(--yellow);
+    }
+    .func-btn.blue {
+        background: var(--blue);
+    }
+    /* 图标区域 */
+    .func-btn .icon {
+        font-size: 1.6em;
+        margin-bottom: 6px;
+        display: block;
+    }
+
+    /* -------- 竹签区域 -------- */
+    .sticks-display {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 20px;
+        margin: 30px 0;
+        padding: 0 15px;
+    }
+    .stick {
+        width: 40px;
+        height: 160px;
+        border-radius: 20px;
+        position: relative;
+        cursor: pointer;
+        transition: all .4s ease;
+        box-shadow: 0 6px 15px rgba(92, 61, 46, .3);
+        border: 2px solid;
+    }
+    .stick:hover {
+        transform: translateY(-12px) rotate(2deg);
+        box-shadow: 0 12px 25px rgba(92, 61, 46, .4);
+    }
+    .stick.used {
+        opacity: .4;
+        cursor: not-allowed;
+        transform: none !important;
+        background: linear-gradient(145deg, #a9a9a9, #808080) !important;
+        border-color: #696969 !important;
+    }
+    .stick-number {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        color: #f8f3e6;
+        font-weight: bold;
+        font-size: 1.15em;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, .5);
+    }
+    /* 竹签配色：按文献类型 */
+    .stick.red-stick {
+        background: linear-gradient(145deg, #8b0000, #a52a2a);
+        border-color: #8b0000;
+    }
+    .stick.yellow-stick {
+        background: linear-gradient(145deg, #d4af37, #f4c218);
+        border-color: #d4af37;
+    }
+    .stick.blue-stick {
+        background: linear-gradient(145deg, #2e7df5, #5ca0f3);
+        border-color: #2e7df5;
+    }
+
+    /* -------- 结果弹层 -------- */
+    .result-section {
+        display: none;
+        padding: 30px 20px;
+        background: var(--paper);
+    }
+    .result-card {
+        max-width: 660px;
+        margin: 0 auto;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 8px 25px rgba(92, 61, 46, .1);
+        position: relative;
+        overflow: hidden;
+        border: 2px solid;
+        background: #fffdf8;
+    }
+    .result-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 5px;
+        background: linear-gradient(90deg, #d4af37, #8b0000, #d4af37);
+    }
+    /* 五种签的边框色 */
+    .result-card.shangshang {
+        border-color: #d4af37;
+        background: linear-gradient(135deg, #fffdf8 0%, #fcf5e6 100%);
+    }
+    .result-card.shang {
+        border-color: #8b0000;
+        background: linear-gradient(135deg, #fffdf8 0%, #f9ecec 100%);
+    }
+    .result-card.zhong {
+        border-color: #5c3d2e;
+        background: linear-gradient(135deg, #fffdf8 0%, #f5f2ec 100%);
+    }
+    .result-card.xia {
+        border-color: #654321;
+        background: linear-gradient(135deg, #fffdf8 0%, #f0ece6 100%);
+    }
+    .result-card.xiaxia {
+        border-color: #4a4a4a;
+        background: linear-gradient(135deg, #fffdf8 0%, #ececec 100%);
+    }
+    .fortune-type {
+        text-align: center;
+        font-size: 1.8em;
+        font-weight: bold;
+        margin-bottom: 20px;
+        letter-spacing: 2px;
+        position: relative;
+        padding-bottom: 10px;
+    }
+    .fortune-type::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 35%;
+        right: 35%;
+        height: 2px;
+        background: currentColor;
+        border-radius: 2px;
+    }
+    .fortune-title {
+        text-align: center;
+        font-size: 1.5em;
+        margin-bottom: 20px;
+        font-weight: bold;
+        letter-spacing: 1px;
+    }
+    .fortune-meaning {
+        font-size: 1.05em;
+        line-height: 1.7;
+        margin-bottom: 25px;
+        text-align: center;
+        padding: 0 15px;
+        font-style: italic;
+    }
+    .fortune-explanation {
+        font-size: 0.95em;
+        line-height: 1.8;
+        padding: 25px;
+        border-radius: 8px;
+        border-left: 4px solid;
+        margin-bottom: 25px;
+        white-space: pre-wrap;
+    }
+    /* 竹签颜色对应边框+背景 */
+    .result-card.shangshang .fortune-explanation {
+        border-left-color: #d4af37;
+        background: rgba(212, 175, 55, .08);
+    }
+    .result-card.shang .fortune-explanation {
+        border-left-color: #8b0000;
+        background: rgba(139, 0, 0, .08);
+    }
+    .result-card.zhong .fortune-explanation {
+        border-left-color: #5c3d2e;
+        background: rgba(92, 61, 46, .08);
+    }
+    .result-card.xia .fortune-explanation {
+        border-left-color: #654321;
+        background: rgba(101, 67, 33, .08);
+    }
+    .result-card.xiaxia .fortune-explanation {
+        border-left-color: #4a4a4a;
+        background: rgba(74, 74, 74, .08);
+    }
+    .restart-button {
+        background: linear-gradient(135deg, #5c3d2e 0%, #654321 100%);
+        color: #f8f3e6;
+        border: none;
+        padding: 12px 30px;
+        font-size: 1em;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: all .3s ease;
+        display: block;
+        margin: 0 auto;
+        font-weight: bold;
+        letter-spacing: 1px;
+    }
+    .restart-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 18px rgba(92, 61, 46, .3);
+    }
+    .history-section {
+        margin-top: 40px;
+        padding: 25px;
+        background: rgba(232, 217, 197, .3);
+        border-radius: 12px;
+        border: 1px solid #e8d9c5;
+    }
+    .history-title {
+        font-size: 1.4em;
+        margin-bottom: 20px;
+        text-align: center;
+        color: #5c3d2e;
+        position: relative;
+        padding-bottom: 10px;
+    }
+    .history-title::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 40%;
+        right: 40%;
+        height: 2px;
+        background: #d4af37;
+        border-radius: 2px;
+    }
+    .history-item {
+        background: #fffdf8;
+        padding: 15px;
+        margin: 10px 0;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(92, 61, 46, .08);
+        border-left: 4px solid #d4af37;
+        transition: all .3s ease;
+    }
+    .history-item:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 18px rgba(92, 61, 46, .12);
+    }
+    .history-time {
+        font-size: .9em;
+        color: #8b4513;
+        margin-bottom: 6px;
+        font-style: italic;
+    }
+    .history-content {
+        font-size: 1.05em;
+        color: #5c3d2e;
+        font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <!-- ===== 顶部：四色功能块 ===== -->
+    <div class="func-bar">
+      <!-- 1. 随机抽签 -->
+      <button class="func-btn black" id="randBtn">
+        <span class="icon">📚</span>
+        <div>随机抽签</div>
+      </button>
+      <!-- 2. 唯物辩证 -->
+      <button class="func-btn red" id="redBtn">
+        <span class="icon">⭐</span>
+        <div>唯物辩证</div>
+      </button>
+      <!-- 3. 历史唯物 -->
+      <button class="func-btn yellow" id="yellowBtn">
+        <span class="icon">⏳</span>
+        <div>历史唯物</div>
+      </button>
+      <!-- 4. 方法论 -->
+      <button class="func-btn blue" id="blueBtn">
+        <span class="icon">🔧</span>
+        <div>方法论</div>
+      </button>
+    </div>
+
+    <!-- ===== 头部标题 ===== -->
+    <div class="header">
+      <h1>Q版马克思·原理+案例抽签桶</h1>
+      <p>可爱马克思陪你秒懂原理，生活案例一看就会</p>
+    </div>
+
+    <!-- ===== 抽签区：签桶+进度+竹签 ===== -->
+    <div class="drawing-section" id="drawingSection">
+      <div class="barrel-container" id="barrelContainer">
+        <div class="barrel" id="barrel">
+          <div class="barrelbands"></div>
+        </div>
+      </div>
+      <button class="draw-button" id="drawButton">开始抽签</button>
+
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="progress-text" id="progressText">剩余签数：16 / 16</div>
+
+      <!-- 16 根竹签可视化 -->
+      <div class="sticks-display" id="sticksDisplay"></div>
+    </div>
+
+    <!-- ===== 结果区 ===== -->
+    <div class="result-section" id="resultSection" style="display:none;">
+      <div class="result-card" id="resultCard">
+        <div class="fortune-type" id="fortuneType"></div>
+        <div class="fortune-title" id="fortuneTitle"></div>
+        <div class="fortune-meaning" id="fortuneMeaning"></div>
+        <div class="fortune-explanation" id="fortuneExplanation"></div>
+        <button class="restart-button" id="restartButton">继续抽签</button>
+      </div>
+    </div>
+
+    <!-- ===== 历史记录 ===== -->
+    <div class="history-section" id="historySection" style="display:none;">
+      <div class="history-title">抽签记录</div>
+      <div id="historyList"></div>
+    </div>
+  </div>
+
+  <script>
+    /* ---------- 1. 数据：第三个文献（红/黄/蓝共16支） ---------- */
+    const fortuneSticks = [
+      // ===== 红色·辩证唯物（8支） =====
+      { id: 1, type: 'shang', typeName: '上签', title: '物质定意识', meaning: '物质决定意识：先有客观实际，才有主观想法。', explanation: '【原理】物质是第一性的，意识是第二性。\n【案例】饿了才会想吃饭；手机没信号（物质）才焦虑（意识）。' },
+      { id: 2, type: 'shang', typeName: '上签', title: '实践验真理', meaning: '实践是检验真理的唯一标准。', explanation: '【原理】认识正确与否只能靠实践验证。\n【案例】奶茶好不好喝，亲口尝一口就知道。' },
+      { id: 3, type: 'shang', typeName: '上签', title: '联系遍万物', meaning: '世界处于普遍联系之中。', explanation: '【原理】任何事物都不是孤立存在。\n【案例】今天迟到，可能是闹钟没电+地铁故障+雨天堵车多重联系。' },
+      { id: 4, type: 'shang', typeName: '上签', title: '发展是永恒', meaning: '事物永远处于运动、变化、发展之中。', explanation: '【原理】静止是相对的，发展是绝对的。\n【案例】手机从按键→智能机；困难也会随时间向前变化。' },
+      { id: 5, type: 'shang', typeName: '上签', title: '矛盾是动力', meaning: '矛盾是事物发展的根本动力。', explanation: '【原理】“懂”与“不懂”推动学习；劳资矛盾推动改革。\n【案例】不会做题→查资料→问老师→学会，矛盾解决即进步。' },
+      { id: 6, type: 'shang', typeName: '上签', title: '能动反作用', meaning: '意识对物质具有能动反作用。', explanation: '【原理】正确意识促进事物发展。\n【案例】坚定想考高分→主动熬夜刷题→成绩提升。' },
+      { id: 7, type: 'shang', typeName: '上签', title: '时空是客观', meaning: '时间、空间是物质存在的客观形式。', explanation: '【原理】时空不以人的意志为转移。\n【案例】一天只有24小时，熬夜不能“延长”时间，只能提高效率。' },
+      { id: 8, type: 'shang', typeName: '上签', title: '规律可利用', meaning: '规律客观但能被人类利用。', explanation: '【原理】尊重规律、按规律办事才能成功。\n【案例】春种秋收，提前播种+合理施肥=增产。' },
+
+      // ===== 黄色·历史唯物（4支） =====
+      { id: 9, type: 'shangshang', typeName: '上上签', title: '人民创历史', meaning: '人民群众是历史的创造者。', explanation: '【原理】历史不是英雄独唱，而是群众合唱。\n【案例】抗疫胜利靠无数医护+志愿者+社区工作者。' },
+      { id: 10, type: 'shang', typeName: '上签', title: '存在定意识', meaning: '社会存在决定社会意识。', explanation: '【原理】互联网普及（存在）→网购/直播（意识）。\n【案例】没有移动支付，就不会有“扫码点餐”习惯。' },
+      { id: 11, type: 'shang', typeName: '上签', title: '生产力促变', meaning: '生产力推动社会发展。', explanation: '【原理】蒸汽机→工业革命；AI→数字转型。\n【案例】自动炒菜机3分钟出锅，食堂翻台率提升40%。' },
+      { id: 12, type: 'shang', typeName: '上签', title: '生产关适配', meaning: '生产关系要适配生产力。', explanation: '【原理】旧制度阻碍新生产力时必须改革。\n【案例】实验室“设备不可外借”→扫码信用借用，利用率翻倍。' },
+
+      // ===== 蓝色·方法论（4支） =====
+      { id: 13, type: 'shangshang', typeName: '上上签', title: '具体析问题', meaning: '具体问题具体分析。', explanation: '【原理】不同矛盾用不同方法解决。\n【案例】风热感冒喝板蓝根，风寒感冒喝生姜红糖，不能“一刀切”。' },
+      { id: 14, type: 'shang', typeName: '上签', title: '否定中发展', meaning: '否定之否定规律。', explanation: '【原理】在否定旧形态中实现进步。\n【案例】手机：按键→触屏→折叠屏，每次否定都带来飞跃。' },
+      { id: 15, type: 'shang', typeName: '上签', title: '主次抓重点', meaning: '抓主要矛盾。', explanation: '【原理】先解决主要矛盾，再顾及次要矛盾。\n【案例】备考先补薄弱科目，再背细碎知识点。' },
+      { id: 16, type: 'shang', typeName: '上签', title: '适度防过犹', meaning: '坚持适度原则。', explanation: '【原理】量变超出度就变质。\n【案例】喝水有益，但一次性喝5升会水中毒。' }
+    ];
+
+    /* ---------- 状态 ---------- */
+    let availableSticks = [...fortuneSticks];
+    let usedSticks = [];
+    let drawHistory = [];
+
+    /* ---------- DOM ---------- */
+    const drawButton = document.getElementById('drawButton');
+    const restartButton = document.getElementById('restartButton');
+    const barrelContainer = document.getElementById('barrelContainer');
+    const drawingSection = document.getElementById('drawingSection');
+    const resultSection = document.getElementById('resultSection');
+    const resultCard = document.getElementById('resultCard');
+    const progressFill = document.getElementById('progressFill');
+    const progressText = document.getElementById('progressText');
+    const historySection = document.getElementById('historySection');
+    const historyList = document.getElementById('historyList');
+
+    /* ---------- 初始化 16 根竹签（按类型上色） ---------- */
+    function initializeSticks() {
+        const sticksDisplay = document.getElementById('sticksDisplay');
+        sticksDisplay.innerHTML = '';
+        fortuneSticks.forEach((stick, index) => {
+            const stickEl = document.createElement('div');
+            // 根据文献类型给竹签上色
+            if (stick.id <= 8) stickEl.classList.add('red-stick');
+            else if (stick.id <= 12) stickEl.classList.add('yellow-stick');
+            else stickEl.classList.add('blue-stick');
+
+            stickEl.classList.add('stick');
+            stickEl.innerHTML = `<div class="stick-number">${index + 1}</div>`;
+            stickEl.addEventListener('click', () => drawSpecificStick(stick.id));
+            sticksDisplay.appendChild(stickEl);
+        });
+    }
+
+    /* ---------- 更新进度条 ---------- */
+    function updateProgress() {
+        const remaining = availableSticks.length;
+        const total = fortuneSticks.length;
+        const percent = (remaining / total) * 100;
+        progressFill.style.width = percent + '%';
+        progressText.textContent = `剩余签数：${remaining} / ${total}`;
+        /* 标记已用签子 */
+        document.querySelectorAll('.stick').forEach((el, idx) => {
+            const id = idx + 1;
+            el.classList.toggle('used', usedSticks.some(s => s.id === id));
+        });
+    }
+
+    /* ---------- 签桶晃动动画 ---------- */
+    function animateDrawing() {
+        barrelContainer.classList.add('barrel-shake');
+        drawButton.disabled = true;
+        drawButton.textContent = '抽签中...';
+        setTimeout(() => {
+            barrelContainer.classList.remove('barrel-shake');
+            performDraw();
+            drawButton.disabled = false;
+            drawButton.textContent = '开始抽签';
+        }, 1500);
+    }
+
+    /* ---------- 执行抽签 ---------- */
+    function performDraw() {
+        if (availableSticks.length === 0) {
+            alert('所有签已抽完！');
+            return;
+        }
+        const idx = Math.floor(Math.random() * availableSticks.length);
+        const drawn = availableSticks.splice(idx, 1)[0];
+        usedSticks.push(drawn);
+        const historyItem = { ...drawn, time: new Date().toLocaleString('zh-CN') };
+        drawHistory.push(historyItem);
+        displayResult(drawn);
+        updateProgress();
+        updateHistory();
+        if (availableSticks.length === 0) {
+            setTimeout(() => alert('恭喜！您已完成所有马克思主义经典主题签文的探索。请查看历史记录回顾您的学习历程。'), 1000);
+        }
+    }
+
+    /* ---------- 点击具体签子 ---------- */
+    function drawSpecificStick(stickId) {
+        const stick = fortuneSticks.find(s => s.id === stickId);
+        if (!stick || !availableSticks.some(s => s.id === stickId)) return;
+        barrelContainer.classList.add('barrel-shake');
+        setTimeout(() => {
+            barrelContainer.classList.remove('barrel-shake');
+            availableSticks = availableSticks.filter(s => s.id !== stickId);
+            usedSticks.push(stick);
+            const historyItem = { ...stick, time: new Date().toLocaleString('zh-CN') };
+            drawHistory.push(historyItem);
+            displayResult(stick);
+            updateProgress();
+            updateHistory();
+        }, 1000);
+    }
+
+    /* ---------- 渲染结果 ---------- */
+    function displayResult(stick) {
+        document.getElementById('fortuneType').textContent = stick.typeName;
+        document.getElementById('fortuneTitle').textContent = stick.title;
+        document.getElementById('fortuneMeaning').textContent = stick.meaning;
+        document.getElementById('fortuneExplanation').textContent = stick.explanation;
+        resultCard.className = `result-card ${stick.type}`;
+        drawingSection.style.display = 'none';
+        resultSection.style.display = 'block';
+        resultSection.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    /* ---------- 更新历史记录 ---------- */
+    function updateHistory() {
+        if (drawHistory.length === 0) return;
+        historySection.style.display = 'block';
+        historyList.innerHTML = '';
+        drawHistory.slice().reverse().forEach(item => {
+            const div = document.createElement('div');
+            div.className = 'history-item';
+            div.innerHTML = `<div class="history-time">${item.time}</div><div class="history-content">${item.typeName} · ${item.title}</div>`;
+            historyList.appendChild(div);
+        });
+    }
+
+    /* ---------- 继续抽签 ---------- */
+    function restart() {
+        drawingSection.style.display = 'block';
+        resultSection.style.display = 'none';
+        drawingSection.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    /* ---------- 重置全部 ---------- */
+    function resetAll() {
+        if (!confirm('确定要重置所有抽签记录吗？')) return;
+        availableSticks = [...fortuneSticks];
+        usedSticks = [];
+        drawHistory = [];
+        updateProgress();
+        updateHistory();
+        historySection.style.display = 'none';
+        document.querySelectorAll('.stick').forEach(el => el.classList.remove('used'));
+    }
+
+    /* ---------- 事件绑定 ---------- */
+    drawButton.addEventListener('click', animateDrawing);
+    restartButton.addEventListener('click', restart);
+    document.getElementById('randBtn').addEventListener('click', () => performDraw());
+    document.getElementById('redBtn').addEventListener('click', () => {
+        const pool = availableSticks.filter(s => s.id <= 8);
+        if (pool.length === 0) { alert('该类签已抽完！'); return; }
+        const drawn = pool[Math.floor(Math.random() * pool.length)];
+        availableSticks = availableSticks.filter(s => s.id !== drawn.id);
+        usedSticks.push(drawn);
+        const historyItem = { ...drawn, time: new Date().toLocaleString('zh-CN') };
+        drawHistory.push(historyItem);
+        displayResult(drawn);
+        updateProgress();
+        updateHistory();
+    });
+    document.getElementById('yellowBtn').addEventListener('click', () => {
+        const pool = availableSticks.filter(s => s.id > 8 && s.id <= 12);
+        if (pool.length === 0) { alert('该类签已抽完！'); return; }
+        const drawn = pool[Math.floor(Math.random() * pool.length)];
+        availableSticks = availableSticks.filter(s => s.id !== drawn.id);
+        usedSticks.push(drawn);
+        const historyItem = { ...drawn, time: new Date().toLocaleString('zh-CN') };
+        drawHistory.push(historyItem);
+        displayResult(drawn);
+        updateProgress();
+        updateHistory();
+    });
+    document.getElementById('blueBtn').addEventListener('click', () => {
+        const pool = availableSticks.filter(s => s.id > 12);
+        if (pool.length === 0) { alert('该类签已抽完！'); return; }
+        const drawn = pool[Math.floor(Math.random() * pool.length)];
+        availableSticks = availableSticks.filter(s => s.id !== drawn.id);
+        usedSticks.push(drawn);
+        const historyItem = { ...drawn, time: new Date().toLocaleString('zh-CN') };
+        drawHistory.push(historyItem);
+        displayResult(drawn);
+        updateProgress();
+        updateHistory();
+    });
+
+    document.addEventListener('keydown', e => {
+        if (e.key === ' ' || e.key === 'Enter') {
+            e.preventDefault();
+            if (drawingSection.style.display !== 'none') animateDrawing();
+        } else if (e.key === 'r' || e.key === 'R') {
+            if (resultSection.style.display !== 'none') restart();
+        } else if (e.key === 'Escape') {
+            if (resultSection.style.display !== 'none') restart();
+        }
+    });
+    document.querySelector('.header h1').addEventListener('dblclick', resetAll);
+
+    /* ---------- 首次加载 ---------- */
+    initializeSticks();
+    updateProgress();
+  </script>
+</body>
+</html>
